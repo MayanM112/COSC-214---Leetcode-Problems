@@ -1,0 +1,51 @@
+import java.util.*;
+
+public class QuizGraphAlt {
+    public static void main(String[] args) {
+        int[][] edgeList = {{0, 1}, {0, 2}, {1, 2}, {2, 3}};
+        int vertexCount = 4;
+
+        int[][] adjMatrix = buildMatrix(edgeList, vertexCount);
+        System.out.println("Degree of vertex 2: " + degree(adjMatrix, 2));
+
+        Map<Integer, List<Integer>> adjMap = matrixToList(adjMatrix);
+        System.out.println("Adjacency list: " + adjMap);
+    }
+
+    public static int[][] buildMatrix(int[][] edges, int n) {
+        int[][] grid = new int[n][n];
+        for (int idx = 0; idx < edges.length; idx++) {
+            int src = edges[idx][0];
+            int dst = edges[idx][1];
+            grid[src][dst] = 1;
+            grid[dst][src] = 1;
+        }
+        return grid;
+    }
+
+    public static int degree(int[][] matrix, int node) {
+        int totalDegree = 0;
+        for (int cellValue : matrix[node]) {
+            if (cellValue == 1) {
+                totalDegree++;
+            }
+        }
+        return totalDegree;
+    }
+
+    public static Map<Integer, List<Integer>> matrixToList(int[][] matrix) {
+        Map<Integer, List<Integer>> adjacency = new LinkedHashMap<>();
+        int size = matrix.length;
+
+        for (int v = 0; v < size; v++) {
+            List<Integer> neighbors = new ArrayList<>();
+            for (int candidate = 0; candidate < size; candidate++) {
+                if (matrix[v][candidate] != 0) {
+                    neighbors.add(candidate);
+                }
+            }
+            adjacency.put(v, neighbors);
+        }
+        return adjacency;
+    }
+}
